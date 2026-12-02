@@ -1,0 +1,19 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD:?Set SQL_PASSWORD in .env}
+    volumes:
+      - sql-data:/var/opt/mssql
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ConnectionStrings__Research: "Server=sql;Database=master;User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True;Connect Timeout=3"
+    depends_on:
+      - sql
+volumes:
+  sql-data:

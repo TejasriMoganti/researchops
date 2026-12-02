@@ -1,0 +1,25 @@
+name: Build and smoke test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate temporary CI password
+        run: |
+          password="Aa1!$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          echo "SQL_PASSWORD=$password" >> "$GITHUB_ENV"
+      - name: Build and start application
+        run: docker compose up -d --build
+      - name: Run automated smoke tests
+        run: python3 scripts/smoke.py
+      - name: Collect diagnostic logs
+        if: always()
+        run: docker compose logs
+      - name: Clean up containers
+        if: always()
+        run: docker compose down -v
