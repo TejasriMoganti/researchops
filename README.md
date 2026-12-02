@@ -32,3 +32,36 @@ git remote add origin https://github.com/YOUR-USERNAME/researchops-saas-upgrade-
 git push -u origin main
 ```
 Check the Actions tab. Do not claim a passing build until it passes.
+
+## Application Screenshots
+
+### 1. ResearchOps Dashboard
+
+Overview of three simulated university client environments with application version tracking, upgrade controls, rollback controls, and live diagnostics.
+
+![ResearchOps Dashboard](docs/screenshots/01-dashboard.png)
+
+### 2. Successful Application Upgrade
+
+Successful upgrade from Version 1 to Version 2 with proposal count validation and diagnostic logging.
+
+![Successful Upgrade](docs/screenshots/02-successful-upgrade.png)
+
+### 3. Failure Simulation and Diagnostics
+
+Simulated SQL database failure demonstrating error detection, transaction rollback, and correlation ID-based troubleshooting.
+
+![Failure Diagnostics](docs/screenshots/03-failure-diagnostics.png)
+
+### 4. Successful Application Rollback
+
+Restoration of the previous application version while preserving existing research proposal counts.
+
+![Successful Rollback](docs/screenshots/04-successful-rollback.png)
+
+### 5. Automated CI Testing
+
+GitHub Actions workflow demonstrating automated application builds, smoke testing, diagnostic log collection, and container cleanup.
+
+![CI Pipeline](docs/screenshots/05-ci-pipeline.png)
+
